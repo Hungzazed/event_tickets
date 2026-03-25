@@ -45,13 +45,29 @@ function renderTicketForm(res, options) {
 async function listTicketsPage(req, res, next) {
   try {
     const selectedStatus = req.query.status || "All";
-    const tickets = await eventTicketService.listTickets(selectedStatus);
+    const query = (req.query.q || "").trim();
+    const tickets = await eventTicketService.listTickets(selectedStatus, query);
 
     return res.render("index", {
       tickets,
+      query,
       selectedStatus,
       statuses: ["All", ...STATUSES],
     });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function ticketDetailPage(req, res, next) {
+  try {
+    const ticket = await eventTicketService.getTicketById(req.params.ticketId);
+
+    if (!ticket) {
+      return res.status(404).send("Ticket not found");
+    }
+
+    return res.render("detail", { ticket });
   } catch (error) {
     return next(error);
   }
@@ -187,6 +203,7 @@ async function deleteTicket(req, res, next) {
 
 module.exports = {
   listTicketsPage,
+  ticketDetailPage,
   newTicketPage,
   createTicket,
   editTicketPage,

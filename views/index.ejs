@@ -15,6 +15,12 @@
 
       <section class="search-panel">
         <form method="GET" action="/" class="search-form">
+          <input
+            type="text"
+            name="q"
+            value="<%= query || '' %>"
+            placeholder="Search by event or holder"
+          />
           <select name="status">
             <% statuses.forEach((item) => { %>
             <option value="<%= item %>" <%= selectedStatus === item ? 'selected' : '' %>>
@@ -30,6 +36,7 @@
         <table>
           <thead>
             <tr>
+              <th>Image</th>
               <th>Event</th>
               <th>Holder</th>
               <th>Category</th>
@@ -46,12 +53,19 @@
           <tbody>
             <% if (!tickets || tickets.length === 0) { %>
             <tr>
-              <td colspan="11" class="empty-state">No tickets found.</td>
+              <td colspan="12" class="empty-state">No tickets found.</td>
             </tr>
             <% } %>
 
             <% (tickets || []).forEach((ticket) => { %>
             <tr>
+              <td>
+                <% if (ticket.imageUrl) { %>
+                <img class="table-thumb" src="<%= ticket.imageUrl %>" alt="<%= ticket.eventName %>" />
+                <% } else { %>
+                <span class="no-image">No image</span>
+                <% } %>
+              </td>
               <td><%= ticket.eventName %></td>
               <td><%= ticket.holderName %></td>
               <td><span class="badge"><%= ticket.category %></span></td>
@@ -67,6 +81,7 @@
                 </span>
               </td>
               <td class="actions">
+                <a class="link" href="/<%= ticket.ticketId %>">Detail</a>
                 <a class="link" href="/<%= ticket.ticketId %>/edit">Edit</a>
                 <form action="/<%= ticket.ticketId %>/delete" method="POST">
                   <button class="link danger" type="submit">Delete</button>

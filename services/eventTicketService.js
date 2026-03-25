@@ -10,6 +10,9 @@ function validateTicketInput(body) {
   const errors = {};
   const quantity = Number(body.quantity);
   const pricePerTicket = Number(body.pricePerTicket);
+  const eventDate = new Date(`${body.eventDate}T00:00:00`);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
   if (!body.eventName?.trim()) errors.eventName = "Event name is required.";
   if (!body.holderName?.trim()) errors.holderName = "Holder name is required.";
@@ -18,6 +21,11 @@ function validateTicketInput(body) {
   if (!Number.isFinite(quantity) || quantity <= 0) errors.quantity = "Quantity must be > 0.";
   if (!Number.isFinite(pricePerTicket) || pricePerTicket <= 0) {
     errors.pricePerTicket = "Price per ticket must be > 0.";
+  }
+  if (!body.eventDate) {
+    errors.eventDate = "Event date is required.";
+  } else if (Number.isNaN(eventDate.getTime()) || eventDate < today) {
+    errors.eventDate = "Event date must be today or later.";
   }
   return errors;
 }
@@ -79,19 +87,29 @@ function extractS3KeyFromUrl(imageUrl) {
   }
 }
 
-async function listTickets(status) {
+async function listTickets(status, searchText) {
   const result = await dynamoDocClient
     .scan({
       TableName: TABLE_NAME,
     })
     .promise();
 
-  const items = result.Items || [];
-  if (!status || status === "All") {
-    return items;
+  let items = result.Items || [];
+
+  if (status && status !== "All") {
+    items = items.filter((item) => item.status === status);
   }
 
-  return items.filter((item) => item.status === status);
+  const query = (searchText || "").trim().toLowerCase();
+  if (query) {
+    items = items.filter((item) => {
+      const eventName = (item.eventName || "").toLowerCase();
+      const holderName = (item.holderName || "").toLowerCase();
+      return eventName.includes(query) || holderName.includes(query);
+    });
+  }
+
+  return items;
 }
 
 async function getTicketById(ticketId) {

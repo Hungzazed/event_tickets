@@ -11,8 +11,8 @@
       <header class="page-header">
         <h1>Ticket Detail</h1>
         <div class="inline-actions">
-          <a class="btn btn-light" href="/tickets">Back</a>
-          <a class="btn" href="/tickets/<%= ticket.ticketId %>/edit">Edit</a>
+          <a class="btn btn-light" href="/">Back</a>
+          <a class="btn" href="/<%= ticket.ticketId %>/edit">Edit</a>
         </div>
       </header>
 
@@ -53,7 +53,7 @@
         <% } %>
       </section>
 
-      <form action="/tickets/<%= ticket.ticketId %>/delete" method="POST">
+      <form action="/<%= ticket.ticketId %>/delete" method="POST">
         <button class="btn btn-danger" type="submit">Delete Ticket</button>
       </form>
     </main>

@@ -151,6 +151,19 @@ th {
   font-size: 0.85rem;
 }
 
+.table-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.no-image {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .result-label {
   display: inline-block;
   border-radius: 999px;
