@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <main class="container small">
+      <header class="page-header">
+        <h1><%= title %></h1>
+        <a class="btn btn-light" href="/">Back to list</a>
+      </header>
+
+      <form class="form-card" action="<%= action %>" method="POST" enctype="multipart/form-data">
+        <label>
+          Event Name
+          <input type="text" name="eventName" value="<%= ticket.eventName || '' %>" required />
+          <% if (errors.eventName) { %>
+          <span class="error"><%= errors.eventName %></span>
+          <% } %>
+        </label>
+
+        <label>
+          Holder Name
+          <input type="text" name="holderName" value="<%= ticket.holderName || '' %>" required />
+          <% if (errors.holderName) { %>
+          <span class="error"><%= errors.holderName %></span>
+          <% } %>
+        </label>
+
+        <div class="grid-2">
+          <label>
+            Category
+            <select name="category" required>
+              <% categories.forEach((item) => { %>
+              <option value="<%= item %>" <%= ticket.category === item ? 'selected' : '' %>>
+                <%= item %>
+              </option>
+              <% }) %>
+            </select>
+            <% if (errors.category) { %>
+            <span class="error"><%= errors.category %></span>
+            <% } %>
+          </label>
+
+          <label>
+            Status
+            <select name="status" required>
+              <% statuses.forEach((item) => { %>
+              <option value="<%= item %>" <%= ticket.status === item ? 'selected' : '' %>>
+                <%= item %>
+              </option>
+              <% }) %>
+            </select>
+            <% if (errors.status) { %>
+            <span class="error"><%= errors.status %></span>
+            <% } %>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            Quantity
+            <input type="number" name="quantity" min="1" step="1" value="<%= ticket.quantity || '' %>" required />
+            <% if (errors.quantity) { %>
+            <span class="error"><%= errors.quantity %></span>
+            <% } %>
+          </label>
+
+          <label>
+            Price Per Ticket
+            <input
+              type="number"
+              name="pricePerTicket"
+              min="0.01"
+              step="0.01"
+              value="<%= ticket.pricePerTicket || '' %>"
+              required
+            />
+            <% if (errors.pricePerTicket) { %>
+            <span class="error"><%= errors.pricePerTicket %></span>
+            <% } %>
+          </label>
+        </div>
+
+        <label>
+          Event Date
+          <input type="date" name="eventDate" value="<%= ticket.eventDate || '' %>" required />
+          <% if (errors.eventDate) { %>
+          <span class="error"><%= errors.eventDate %></span>
+          <% } %>
+        </label>
+
+        <label>
+          Ticket Image
+          <input type="file" name="image" accept="image/*" <%= mode === 'create' ? 'required' : '' %> />
+          <% if (errors.image) { %>
+          <span class="error"><%= errors.image %></span>
+          <% } %>
+        </label>
+
+        <% if (ticket.imageUrl) { %>
+        <div class="current-image">
+          <p>Current image:</p>
+          <img src="<%= ticket.imageUrl %>" alt="Ticket image" />
+        </div>
+        <% } %>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit"><%= mode === 'create' ? 'Create Ticket' : 'Update Ticket' %></button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

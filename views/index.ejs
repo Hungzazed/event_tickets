@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Tickets</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <h1>Event Tickets</h1>
+        <a class="btn btn-primary" href="/new">+ New Ticket</a>
+      </header>
+
+      <section class="search-panel">
+        <form method="GET" action="/" class="search-form">
+          <select name="status">
+            <% statuses.forEach((item) => { %>
+            <option value="<%= item %>" <%= selectedStatus === item ? 'selected' : '' %>>
+              <%= item %>
+            </option>
+            <% }) %>
+          </select>
+          <button class="btn" type="submit">Filter</button>
+        </form>
+      </section>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Holder</th>
+              <th>Category</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Total</th>
+              <th>Final</th>
+              <th>Event Date</th>
+              <th>Status</th>
+              <th>Business</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!tickets || tickets.length === 0) { %>
+            <tr>
+              <td colspan="11" class="empty-state">No tickets found.</td>
+            </tr>
+            <% } %>
+
+            <% (tickets || []).forEach((ticket) => { %>
+            <tr>
+              <td><%= ticket.eventName %></td>
+              <td><%= ticket.holderName %></td>
+              <td><span class="badge"><%= ticket.category %></span></td>
+              <td><%= ticket.quantity %></td>
+              <td>$<%= Number(ticket.pricePerTicket || 0).toLocaleString("en-US") %></td>
+              <td>$<%= Number(ticket.totalAmount || 0).toLocaleString("en-US") %></td>
+              <td>$<%= Number(ticket.finalAmount || 0).toLocaleString("en-US") %></td>
+              <td><%= ticket.eventDate %></td>
+              <td><%= ticket.status %></td>
+              <td>
+                <span class="result-label <%= ticket.discountLabel === 'Được giảm giá' ? 'ok' : 'no' %>">
+                  <%= ticket.discountLabel || 'Không giảm giá' %>
+                </span>
+              </td>
+              <td class="actions">
+                <a class="link" href="/<%= ticket.ticketId %>/edit">Edit</a>
+                <form action="/<%= ticket.ticketId %>/delete" method="POST">
+                  <button class="link danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

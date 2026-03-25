@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Detail</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <main class="container small">
+      <header class="page-header">
+        <h1>Ticket Detail</h1>
+        <div class="inline-actions">
+          <a class="btn btn-light" href="/tickets">Back</a>
+          <a class="btn" href="/tickets/<%= ticket.ticketId %>/edit">Edit</a>
+        </div>
+      </header>
+
+      <section class="detail-card">
+        <dl>
+          <dt>Ticket ID</dt>
+          <dd><%= ticket.ticketId %></dd>
+
+          <dt>Event Name</dt>
+          <dd><%= ticket.eventName %></dd>
+
+          <dt>Holder Name</dt>
+          <dd><%= ticket.holderName %></dd>
+
+          <dt>Category</dt>
+          <dd><%= ticket.category %></dd>
+
+          <dt>Quantity</dt>
+          <dd><%= ticket.quantity %></dd>
+
+          <dt>Price Per Ticket</dt>
+          <dd>$<%= Number(ticket.pricePerTicket || 0).toLocaleString("en-US") %></dd>
+
+          <dt>Event Date</dt>
+          <dd><%= ticket.eventDate %></dd>
+
+          <dt>Status</dt>
+          <dd><%= ticket.status %></dd>
+
+          <dt>Created At</dt>
+          <dd><%= ticket.createdAt %></dd>
+        </dl>
+
+        <% if (ticket.imageUrl) { %>
+        <div class="current-image detail-image">
+          <img src="<%= ticket.imageUrl %>" alt="Ticket image" />
+        </div>
+        <% } %>
+      </section>
+
+      <form action="/tickets/<%= ticket.ticketId %>/delete" method="POST">
+        <button class="btn btn-danger" type="submit">Delete Ticket</button>
+      </form>
+    </main>
+  </body>
+</html>
